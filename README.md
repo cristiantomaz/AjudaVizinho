@@ -89,7 +89,7 @@ Consulte [Configuração do Firebase](docs/configuracao-firebase.md) e [Publica�
 |---|---|---|
 | Cristian Tomaz | [@cristiantomaz](https://github.com/cristiantomaz) | Full Stack e documentação |
 | Vitor Pissiquelli | [@pissiquellivitor-cloud](https://github.com/pissiquellivitor-cloud) | Desenvolvedor back-end e QA |
-| Rodrigo Vanderley Ferreira | .[@RodriigoOo](https://github.com/RodriigoOo) | Documentação, Front End |
+| Rodrigo Vanderley Ferreira | [@RodriigoOo](https://github.com/RodriigoOo) | Documentação, Front End |
 
 ## Status
 
