@@ -14,6 +14,10 @@ import { validateStoredImage } from './imageService.js'
 
 const DONATIONS_KEY = 'ajudavizinho:demo-donations'
 
+function normalizeType(type) {
+  return type === 'request' ? 'request' : 'donation'
+}
+
 function readLocalDonations(fallback) {
   try {
     const saved = JSON.parse(localStorage.getItem(DONATIONS_KEY))
@@ -35,6 +39,7 @@ export async function listDonations(fallback = []) {
 export async function createDonation(data, user) {
   const donation = {
     ...data,
+    type: normalizeType(data.type),
     imageData: validateStoredImage(data.imageData),
     ownerId: user.id,
     ownerName: user.name,
@@ -65,6 +70,7 @@ export async function updateDonation(donation, changes, user) {
     description: changes.description.trim(),
     icon: changes.icon,
     imageData: validateStoredImage(changes.imageData),
+    type: normalizeType(changes.type ?? donation.type),
   }
 
   if (isFirebaseConfigured) {
