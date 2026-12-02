@@ -187,3 +187,88 @@ footer { min-height: 100px; display: flex; justify-content: space-between; gap: 
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+.nav a.nav-active { color: var(--green); font-weight: 800; }
+
+.feed-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 34px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #eef3ee;
+}
+
+.feed-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 22px;
+  border: 1px solid transparent;
+  border-radius: 17px;
+  color: var(--ink);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s, box-shadow .2s, border-color .2s;
+}
+
+.feed-tab:hover { background: rgba(255, 255, 255, .65); }
+
+.feed-tab strong {
+  display: block;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.05rem;
+}
+
+.feed-tab span:not(.feed-tab-count) {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.feed-tab-count {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--green);
+  background: white;
+  font-weight: 800;
+  font-size: .86rem;
+}
+
+.feed-tab.active {
+  color: white;
+  background: var(--green);
+  box-shadow: 0 12px 28px rgba(23, 70, 58, .18);
+}
+
+.feed-tab.active span:not(.feed-tab-count) { color: rgba(255, 255, 255, .82); }
+.feed-tab.active .feed-tab-count { color: var(--green); background: var(--lime); }
+
+.section-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-heading-actions > p { margin: 0; color: var(--muted); }
+
+.status-request {
+  color: #8a4b08;
+  background: #ffefd2;
+}
+
+.donation-card.is-request { border-color: #e6d8be; }
+.empty-state p { margin: 0 auto 18px; max-width: 460px; }
+
+@media (max-width: 700px) {
+  .feed-tabs { grid-template-columns: 1fr; }
+  .section-heading-actions { width: 100%; justify-content: space-between; }
+}
