@@ -68,4 +68,17 @@ describe('doações no modo demonstração', () => {
     const donation = await createDonation({ title: 'Livro', category: 'Livros' }, { id: 'doador', name: 'Doador' })
     await expect(deleteDonation(donation, { id: 'outro' })).rejects.toThrow('Somente o doador')
   })
+it('cria um pedido de ajuda com tipo request', async () => {
+    const request = await createDonation(
+      { title: 'Cesta básica', category: 'Alimentos', type: 'request' },
+      { id: 'usuario-2', name: 'Maria' },
+    )
+
+    expect(request).toMatchObject({
+      title: 'Cesta básica',
+      type: 'request',
+      ownerId: 'usuario-2',
+      status: 'available',
+    })
+  })
 })
